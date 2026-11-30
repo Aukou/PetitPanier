@@ -12,7 +12,7 @@ Systèmes utilisés : macOS (Terminal et Visual Studio Code, Docker Desktop)
 
 2.3 : Le point final de docker build indique le contexte de construction, c'est-à-dire le dossier envoyé à Docker (il contient index.html et le Dockerfile). On utilise -p 8080:8080 et non -p 8080:80 car l'image nginx-unprivileged écoute sur le port 8080 dans le conteneur, alors que nginx:alpine écoutait sur le port 80.
 
-2.4 :
+2.4 : Après le build, la page affichait encore la 1.0 car un conteneur est créé à partir d'une image figée : construire une nouvelle image ne modifie pas un conteneur déjà lancé. Commandes utilisées : docker build -t petitpanier:2.0 . puis docker rm -f petitpanier et docker run --name petitpanier -d -p 8080:8080 petitpanier:2.0.
 
 ## Palier 3
 3.2 :
