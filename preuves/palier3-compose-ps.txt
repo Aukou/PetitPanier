@@ -1,0 +1,2 @@
+NAME                IMAGE             COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+petitpanier-app-1   petitpanier:2.0   "/docker-entrypoint.…"   app       6 minutes ago   Up 6 minutes (healthy)   0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp

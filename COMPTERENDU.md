@@ -15,8 +15,9 @@ Systèmes utilisés : macOS (Terminal et Visual Studio Code, Docker Desktop)
 2.4 : Après le build, la page affichait encore la 1.0 car un conteneur est créé à partir d'une image figée : construire une nouvelle image ne modifie pas un conteneur déjà lancé. Commandes utilisées : docker build -t petitpanier:2.0 . puis docker rm -f petitpanier et docker run --name petitpanier -d -p 8080:8080 petitpanier:2.0.
 
 ## Palier 3
-3.2 :
-3.3 :
+3.2 : Up signifie que le processus est démarré, Up (healthy) signifie que le service répond au healthcheck du compose.yaml (wget toutes les 10 s). Mon conteneur est d'abord passé en unhealthy : docker inspect montrait « Connection refused » à chaque essai. Hypothèse : wget sur localhost n'atteignait pas nginx (probablement une résolution IPv6). Preuve : docker compose exec app wget sur localhost échoue, alors que sur 127.0.0.1 la page s'affiche. J'ai remplacé localhost par 127.0.0.1 dans le healthcheck, et le statut est passé à healthy.
+
+3.3 : La seconde commande échoue car, dans ce conteneur temporaire, localhost désigne le conteneur lui-même, où rien n'écoute sur le port 8080. app est le nom du service Compose, que le réseau petitpanier_default résout vers l'adresse du conteneur de l'application.
 
 ## Palier 4
 4.1 :
