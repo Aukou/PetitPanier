@@ -20,9 +20,11 @@ Systèmes utilisés : macOS (Terminal et Visual Studio Code, Docker Desktop)
 3.3 : La seconde commande échoue car, dans ce conteneur temporaire, localhost désigne le conteneur lui-même, où rien n'écoute sur le port 8080. app est le nom du service Compose, que le réseau petitpanier_default résout vers l'adresse du conteneur de l'application.
 
 ## Palier 4
-4.1 :
-4.2 :
-4.3 :
+4.1 : kind load est nécessaire car le cluster kind tourne dans un conteneur Docker avec son propre stock d'images, qui ne voit pas celles de ma machine. En entreprise, on publie les images dans un registre et le cluster les télécharge de là.
+
+4.2 : Les labels app: petitpanier relient le Deployment à ses Pods et le Service aux Pods à viser. Si le selector du Service était différent, aucun Pod ne correspondrait : le Service n'aurait aucun endpoint et le site serait inaccessible.
+
+4.3 : L'adresse dans ENDPOINTS est l'IP interne du Pod, vers laquelle le Service envoie le trafic. Le Service est de type ClusterIP, donc il n'est joignable que depuis l'intérieur du cluster : port-forward crée un tunnel temporaire depuis ma machine.
 
 ## Palier 5
 5.1 :

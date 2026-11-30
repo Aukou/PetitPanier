@@ -1,0 +1,2 @@
+NAME                        STATUS   ROLES           AGE   VERSION
+petitpanier-control-plane   Ready    control-plane   14m   v1.37.0
