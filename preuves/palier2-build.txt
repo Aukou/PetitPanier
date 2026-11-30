@@ -1,0 +1,33 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 143B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/nginxinc/nginx-unprivileged:1.27-alpine
+#2 DONE 0.4s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 32B done
+#4 DONE 0.0s
+
+#5 [1/2] FROM docker.io/nginxinc/nginx-unprivileged:1.27-alpine@sha256:65e3e85dbaed8ba248841d9d58a899b6197106c23cb0ff1a132b7bfe0547e4c0
+#5 resolve docker.io/nginxinc/nginx-unprivileged:1.27-alpine@sha256:65e3e85dbaed8ba248841d9d58a899b6197106c23cb0ff1a132b7bfe0547e4c0 done
+#5 DONE 0.0s
+
+#6 [2/2] COPY index.html /usr/share/nginx/html/index.html
+#6 CACHED
+
+#7 exporting to image
+#7 exporting layers done
+#7 exporting manifest sha256:0eda33053a57ec4255bbd13acae739c0759fe45248ebcb07b4439b75b24a1ac3 done
+#7 exporting config sha256:6f859746b6b65d66e8f6d11c55e645c93ef9d38ef5cbccd645d6df37177f5400 done
+#7 exporting attestation manifest sha256:08b5a946300250947f24b7a8f49cc0b5cb4fb23be58c1f75946709b5eea9ee88 done
+#7 exporting manifest list sha256:b583d25a4ae3cf1bfdfcd3760065fb2e5bb5c28cb1e9342d9dbfe2e8c9d42124 done
+#7 naming to docker.io/library/petitpanier:1.0 done
+#7 unpacking to docker.io/library/petitpanier:1.0 done
+#7 DONE 0.0s

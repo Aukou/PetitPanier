@@ -9,7 +9,9 @@ Systèmes utilisés : macOS (Terminal et Visual Studio Code, Docker Desktop)
 
 ## Palier 2
 2.2 : Non, EXPOSE 8080 ne suffit pas. Il documente seulement le port d'écoute du conteneur sans le publier sur la machine. Il faut publier le port au lancement avec -p 8080:8080.
-2.3 :
+
+2.3 : Le point final de docker build indique le contexte de construction, c'est-à-dire le dossier envoyé à Docker (il contient index.html et le Dockerfile). On utilise -p 8080:8080 et non -p 8080:80 car l'image nginx-unprivileged écoute sur le port 8080 dans le conteneur, alors que nginx:alpine écoutait sur le port 80.
+
 2.4 :
 
 ## Palier 3
