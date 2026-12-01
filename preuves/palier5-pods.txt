@@ -1,0 +1,4 @@
+NAME                           READY   STATUS    RESTARTS   AGE    IP           NODE                        NOMINATED NODE   READINESS GATES
+petitpanier-68bcc7f5c5-7gks7   1/1     Running   0          6m2s   10.244.0.6   petitpanier-control-plane   <none>           <none>
+petitpanier-68bcc7f5c5-95wbh   1/1     Running   0          67s    10.244.0.7   petitpanier-control-plane   <none>           <none>
+petitpanier-68bcc7f5c5-h4qll   1/1     Running   0          67s    10.244.0.8   petitpanier-control-plane   <none>           <none>

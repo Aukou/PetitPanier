@@ -27,7 +27,10 @@ Systèmes utilisés : macOS (Terminal et Visual Studio Code, Docker Desktop)
 4.3 : L'adresse dans ENDPOINTS est l'IP interne du Pod, vers laquelle le Service envoie le trafic. Le Service est de type ClusterIP, donc il n'est joignable que depuis l'intérieur du cluster : port-forward crée un tunnel temporaire depuis ma machine.
 
 ## Palier 5
-5.1 :
+5.1 : Mes 3 Pods tournent tous sur le même nœud (petitpanier-control-plane), car le cluster kind n'en contient qu'un. On ne peut donc pas parler de haute disponibilité : si le nœud tombe, les 3 Pods tombent avec lui.
+
+5.2 : C'est le Deployment (via son ReplicaSet) qui a recréé le Pod. Il compare en permanence l'état réel (2 Pods après la suppression) à l'état désiré (replicas: 3) et corrige l'écart en créant un nouveau Pod.
+
 5.2 :
 5.3 :
 

@@ -1,0 +1,4 @@
+NAME                           READY   STATUS    RESTARTS   AGE
+petitpanier-68bcc7f5c5-7gks7   1/1     Running   0          23m
+petitpanier-68bcc7f5c5-844z6   1/1     Running   0          7m10s
+petitpanier-68bcc7f5c5-h4qll   1/1     Running   0          18m

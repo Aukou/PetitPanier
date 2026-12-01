@@ -1,0 +1,61 @@
+Name:             petitpanier-68bcc7f5c5-7gks7
+Namespace:        default
+Priority:         0
+Service Account:  default
+Node:             petitpanier-control-plane/172.18.0.2
+Start Time:       Tue, 01 Dec 2026 05:23:16 +0100
+Labels:           app=petitpanier
+                  pod-template-hash=68bcc7f5c5
+Annotations:      <none>
+Status:           Running
+IP:               10.244.0.6
+IPs:
+  IP:           10.244.0.6
+Controlled By:  ReplicaSet/petitpanier-68bcc7f5c5
+Containers:
+  web:
+    Container ID:   containerd://f05f25948f95bdb53f5a63f76eaf25bde0f92370ebe368dbe7f82f4a61211181
+    Image:          petitpanier:1.0
+    Image ID:       docker.io/library/import-2026-11-30@sha256:05acebe9fd947d7fbebc2e384ad34ae48e80b19d0cc461c5dfa2122086b222d0
+    Port:           8080/TCP
+    Host Port:      0/TCP
+    State:          Running
+      Started:      Tue, 01 Dec 2026 05:23:17 +0100
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     200m
+      memory:  128Mi
+    Requests:
+      cpu:        50m
+      memory:     32Mi
+    Readiness:    http-get http://:8080/ delay=0s timeout=1s period=5s #success=1 #failure=3
+    Environment:  <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-b4pr9 (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-b4pr9:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age   From               Message
+  ----     ------     ----  ----               -------
+  Normal   Scheduled  74s   default-scheduler  Successfully assigned default/petitpanier-68bcc7f5c5-7gks7 to petitpanier-control-plane
+  Normal   Pulled     73s   kubelet            spec.containers{web}: Container image "petitpanier:1.0" already present on machine and can be accessed by the pod
+  Normal   Created    73s   kubelet            spec.containers{web}: Container created
+  Normal   Started    73s   kubelet            spec.containers{web}: Container started
+  Warning  Unhealthy  73s   kubelet            spec.containers{web}: Readiness probe failed: Get "http://10.244.0.6:8080/": dial tcp 10.244.0.6:8080: connect: connection refused
