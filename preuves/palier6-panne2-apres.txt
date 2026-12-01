@@ -1,0 +1,6 @@
+NAME                           READY   STATUS    RESTARTS   AGE
+petitpanier-68bcc7f5c5-fkt28   1/1     Running   0          15h
+petitpanier-68bcc7f5c5-wdcbg   1/1     Running   0          15h
+petitpanier-68bcc7f5c5-wtwnx   1/1     Running   0          15h
+promo-1-96cbb6d99-btfgg        1/1     Running   0          10m
+promo-2-b755f887d-8cpnv        1/1     Running   0          20s

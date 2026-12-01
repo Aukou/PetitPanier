@@ -1,0 +1,8 @@
+NAME                           READY   STATUS    RESTARTS   AGE     LABELS
+petitpanier-68bcc7f5c5-fkt28   1/1     Running   0          15h     app=petitpanier,pod-template-hash=68bcc7f5c5
+petitpanier-68bcc7f5c5-wdcbg   1/1     Running   0          15h     app=petitpanier,pod-template-hash=68bcc7f5c5
+petitpanier-68bcc7f5c5-wtwnx   1/1     Running   0          15h     app=petitpanier,pod-template-hash=68bcc7f5c5
+promo-1-96cbb6d99-btfgg        1/1     Running   0          23m     app=promo-1,pod-template-hash=96cbb6d99
+promo-2-b755f887d-8cpnv        1/1     Running   0          13m     app=promo-2,pod-template-hash=b755f887d
+promo-3-7d67f95bfb-gmc8b       1/1     Running   0          5m14s   app=promo-3,pod-template-hash=7d67f95bfb
+promo-3-7d67f95bfb-jnhnq       1/1     Running   0          5m14s   app=promo-3,pod-template-hash=7d67f95bfb

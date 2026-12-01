@@ -36,12 +36,16 @@ Systèmes utilisés : macOS (Terminal et Visual Studio Code, Docker Desktop)
 ## Palier 6 — tableau de diagnostic
 | Panne | Symptôme | Hypothèse | Commande de preuve et résultat | Correction |
 |---|---|---|---|---|
-| promo-1 | | | | |
-| promo-2 | | | | |
-| promo-3 | | | | |
 
-6.2 (--previous) :
-6.3 (pourquoi Running mais inaccessible) :
+| promo-1 | ImagePullBackOff (Pod 0/1) | Le tag de l'image n'existe pas (faute de frappe) | kubectl describe pod : Events « Failed to pull image "petitpanier:1.O" ... repository does not exist » | Remplacer 1.O (lettre O) par 1.0 (zéro) dans l'image, puis kubectl apply : Pod Running 1/1 |
+
+| promo-2 | Error puis CrashLoopBackOff, RESTARTS qui augmente (0/1) | L'application démarre puis plante (exit 1) | kubectl logs --previous : « ERREUR : variable PROMO_CODE absente » | Suppression de la ligne command du YAML, puis kubectl apply : Pod Running 1/1 |
+
+| promo-3 | Pods Running 1/1 mais site inaccessible (port-forward : timed out waiting for the condition) | Le selector du Service ne correspond à aucun label de Pod | kubectl get endpoints promo-3 : <none> ; Selector app=promo-three contre labels app=promo-3 | Remplacer promo-three par promo-3 dans le selector du Service, puis kubectl apply : 2 endpoints, page accessible |
+
+6.2 (--previous) : kubectl logs sans --previous affiche le conteneur actuel, qui vient d'être relancé et n'a souvent encore rien écrit, donc il peut être vide. Le message d'erreur a été écrit par le conteneur précédent, déjà arrêté : --previous permet de le lire.
+
+6.3 (pourquoi Running mais inaccessible) : Les Pods tournaient correctement, mais le Service les trouve grâce à son selector. Ce selector (app=promo-three) ne correspondait à aucun label de Pod (app=promo-3), donc la liste des endpoints était vide et aucun trafic n'était envoyé aux Pods.
 
 ## Palier 7
 | Étape | Commande | Si échec |

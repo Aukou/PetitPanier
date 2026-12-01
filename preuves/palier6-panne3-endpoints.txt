@@ -1,0 +1,2 @@
+NAME      ENDPOINTS   AGE
+promo-3   <none>      5m14s

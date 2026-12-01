@@ -1,0 +1,63 @@
+Name:             promo-2-7f48f789dd-kvglc
+Namespace:        default
+Priority:         0
+Service Account:  default
+Node:             petitpanier-control-plane/172.18.0.2
+Start Time:       Tue, 01 Dec 2026 21:16:58 +0100
+Labels:           app=promo-2
+                  pod-template-hash=7f48f789dd
+Annotations:      <none>
+Status:           Running
+IP:               10.244.0.18
+IPs:
+  IP:           10.244.0.18
+Controlled By:  ReplicaSet/promo-2-7f48f789dd
+Containers:
+  web:
+    Container ID:  containerd://b4292e5d3b5d7102878fc07d6da68a412cbac27b8f8cee78ce128e9efb88f04f
+    Image:         petitpanier:1.0
+    Image ID:      docker.io/library/import-2026-11-30@sha256:05acebe9fd947d7fbebc2e384ad34ae48e80b19d0cc461c5dfa2122086b222d0
+    Port:          <none>
+    Host Port:     <none>
+    Command:
+      sh
+      -c
+      echo 'ERREUR : variable PROMO_CODE absente' && exit 1
+    State:          Waiting
+      Reason:       CrashLoopBackOff
+    Last State:     Terminated
+      Reason:       Error
+      Exit Code:    1
+      Started:      Tue, 01 Dec 2026 21:19:59 +0100
+      Finished:     Tue, 01 Dec 2026 21:19:59 +0100
+    Ready:          False
+    Restart Count:  5
+    Environment:    <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-cjb6s (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-cjb6s:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   BestEffort
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age                  From               Message
+  ----     ------     ----                 ----               -------
+  Normal   Scheduled  4m24s                default-scheduler  Successfully assigned default/promo-2-7f48f789dd-kvglc to petitpanier-control-plane
+  Normal   Pulled     83s (x6 over 4m24s)  kubelet            spec.containers{web}: Container image "petitpanier:1.0" already present on machine and can be accessed by the pod
+  Normal   Created    83s (x6 over 4m24s)  kubelet            spec.containers{web}: Container created
+  Normal   Started    83s (x6 over 4m24s)  kubelet            spec.containers{web}: Container started
+  Warning  BackOff    4s (x6 over 4m22s)   kubelet            spec.containers{web}: Back-off restarting failed container web in pod promo-2-7f48f789dd-kvglc_default(b4ae619b-df24-4bda-87ae-c339ab333ba3)

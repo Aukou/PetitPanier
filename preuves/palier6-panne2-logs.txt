@@ -1,0 +1,1 @@
+ERREUR : variable PROMO_CODE absente

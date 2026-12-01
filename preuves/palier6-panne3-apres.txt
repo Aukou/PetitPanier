@@ -1,0 +1,2 @@
+NAME      ENDPOINTS                           AGE
+promo-3   10.244.0.20:8080,10.244.0.21:8080   5m42s
