@@ -47,15 +47,20 @@ Systèmes utilisés : macOS (Terminal et Visual Studio Code, Docker Desktop)
 
 6.3 (pourquoi Running mais inaccessible) : Les Pods tournaient correctement, mais le Service les trouve grâce à son selector. Ce selector (app=promo-three) ne correspondait à aucun label de Pod (app=promo-3), donc la liste des endpoints était vide et aucun trafic n'était envoyé aux Pods.
 
+
 ## Palier 7
 | Étape | Commande | Si échec |
 |---|---|---|
-| build | | |
-| test | | |
-| publish | | |
-| deploy | | |
+| build | docker build -t petitpanier:2.0 . | Le pipeline s'arrête : aucune image n'est produite, rien n'est publié ni déployé. |
+| test | docker compose ps (état healthy) | Le pipeline s'arrête : l'image n'est pas publiée, la version cassée n'arrive pas en production. |
+| publish | kind load docker-image petitpanier:2.0 --name petitpanier | L'image n'est pas disponible pour le cluster : le déploiement ne peut pas démarrer. |
+| deploy | kubectl set image deployment/petitpanier web=petitpanier:2.0 | L'ancienne version continue de tourner, et on peut revenir en arrière avec kubectl rollout undo. |
 
-7.1 :
-Workflow n8n :
+7.1 : Un pipeline tague l'image avec l'identifiant du commit (par exemple petitpanier:a1b2c3d) plutôt qu'avec latest, car chaque tag est unique et pointe vers un code précis. On sait ainsi exactement quelle version tourne et on peut revenir en arrière sans ambiguïté. Avec latest, on ne sait pas quelle version est déployée. Au 5.3, rollout undo a fonctionné justement parce que chaque version avait son propre tag (1.0 et 2.0).
+
+7.2 : Workflow n8n : Webhook GitLab (déclencheur : reçoit le résultat du pipeline) → IF statut = failed (condition) → Message Slack dans #petitpanier-ops (action : prévient l'équipe DevOps du déploiement en échec, avec le nom du projet et le lien du pipeline). Si le statut n'est pas failed, le workflow s'arrête. Les identifiants (token Slack, secret du webhook) sont stockés dans les Credentials de n8n (coffre chiffré), jamais en clair dans le workflow ni dans le dépôt Git.
+
+
+
 
 ## Défis réalisés
