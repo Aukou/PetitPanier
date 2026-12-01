@@ -37,16 +37,16 @@ Systèmes utilisés : macOS (Terminal et Visual Studio Code, Docker Desktop)
 | Panne | Symptôme | Hypothèse | Commande de preuve et résultat | Correction |
 |---|---|---|---|---|
 
+
 | promo-1 | ImagePullBackOff (Pod 0/1) | Le tag de l'image n'existe pas (faute de frappe) | kubectl describe pod : Events « Failed to pull image "petitpanier:1.O" ... repository does not exist » | Remplacer 1.O (lettre O) par 1.0 (zéro) dans l'image, puis kubectl apply : Pod Running 1/1 |
 
 | promo-2 | Error puis CrashLoopBackOff, RESTARTS qui augmente (0/1) | L'application démarre puis plante (exit 1) | kubectl logs --previous : « ERREUR : variable PROMO_CODE absente » | Suppression de la ligne command du YAML, puis kubectl apply : Pod Running 1/1 |
 
-| promo-3 | Pods Running 1/1 mais site inaccessible (port-forward : timed out waiting for the condition) | Le selector du Service ne correspond à aucun label de Pod | kubectl get endpoints promo-3 : <none> ; Selector app=promo-three contre labels app=promo-3 | Remplacer promo-three par promo-3 dans le selector du Service, puis kubectl apply : 2 endpoints, page accessible |
+| promo-3 | Pods Running 1/1 mais site inaccessible (port-forward : timed out waiting for the condition) | Le selector du Service ne correspond à aucun label de Pod | kubectl get endpoints promo-3 : `<none>` ; Selector app=promo-three contre labels app=promo-3 | Remplacer promo-three par promo-3 dans le selector du Service, puis kubectl apply : 2 endpoints, page accessible |
 
 6.2 (--previous) : kubectl logs sans --previous affiche le conteneur actuel, qui vient d'être relancé et n'a souvent encore rien écrit, donc il peut être vide. Le message d'erreur a été écrit par le conteneur précédent, déjà arrêté : --previous permet de le lire.
 
 6.3 (pourquoi Running mais inaccessible) : Les Pods tournaient correctement, mais le Service les trouve grâce à son selector. Ce selector (app=promo-three) ne correspondait à aucun label de Pod (app=promo-3), donc la liste des endpoints était vide et aucun trafic n'était envoyé aux Pods.
-
 
 ## Palier 7
 | Étape | Commande | Si échec |
@@ -58,9 +58,11 @@ Systèmes utilisés : macOS (Terminal et Visual Studio Code, Docker Desktop)
 
 7.1 : Un pipeline tague l'image avec l'identifiant du commit (par exemple petitpanier:a1b2c3d) plutôt qu'avec latest, car chaque tag est unique et pointe vers un code précis. On sait ainsi exactement quelle version tourne et on peut revenir en arrière sans ambiguïté. Avec latest, on ne sait pas quelle version est déployée. Au 5.3, rollout undo a fonctionné justement parce que chaque version avait son propre tag (1.0 et 2.0).
 
-7.2 : Workflow n8n : Webhook GitLab (déclencheur : reçoit le résultat du pipeline) → IF statut = failed (condition) → Message Slack dans #petitpanier-ops (action : prévient l'équipe DevOps du déploiement en échec, avec le nom du projet et le lien du pipeline). Si le statut n'est pas failed, le workflow s'arrête. Les identifiants (token Slack, secret du webhook) sont stockés dans les Credentials de n8n (coffre chiffré), jamais en clair dans le workflow ni dans le dépôt Git.
+: Workflow n8n : Webhook GitLab (déclencheur : reçoit le résultat du pipeline) → IF statut = failed (condition) → Message Slack dans #petitpanier-ops (action : prévient l'équipe DevOps du déploiement en échec, avec le nom du projet et le lien du pipeline). Si le statut n'est pas failed, le workflow s'arrête. Les identifiants (token Slack, secret du webhook) sont stockés dans les Credentials de n8n (coffre chiffré), jamais en clair dans le workflow ni dans le dépôt Git.
 
 
 
 
 ## Défis réalisés
+
+Défi 4 : Events du Pod : Scheduled (le scheduler choisit le nœud), Pulled (image « already present on machine » grâce à kind load et IfNotPresent), Created (le conteneur web est créé), Started (nginx démarre). Un Warning « Readiness probe failed » apparaît au démarrage : nginx n'écoutait pas encore, le Pod est resté non prêt (0/1) jusqu'à la réussite de la probe.
