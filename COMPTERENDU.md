@@ -31,8 +31,7 @@ Systèmes utilisés : macOS (Terminal et Visual Studio Code, Docker Desktop)
 
 5.2 : C'est le Deployment (via son ReplicaSet) qui a recréé le Pod. Il compare en permanence l'état réel (2 Pods après la suppression) à l'état désiré (replicas: 3) et corrige l'écart en créant un nouveau Pod.
 
-5.2 :
-5.3 :
+5.3 : Dans kubectl set image deployment/petitpanier web=petitpanier:2.0, web est le nom du conteneur dans le Pod (champ name: web du deployment.yaml) : il indique quel conteneur reçoit la nouvelle image. rollout history affichait 2 révisions avant le undo (1 pour l'image 1.0, 2 pour l'image 2.0). La mise à jour s'est faite Pod par Pod, sans coupure, et rollout undo a rétabli la version 1.0.
 
 ## Palier 6 — tableau de diagnostic
 | Panne | Symptôme | Hypothèse | Commande de preuve et résultat | Correction |

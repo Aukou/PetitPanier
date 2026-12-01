@@ -1,0 +1,7 @@
+kubectl rollout history deployment/petitpanier (avant le undo)
+REVISION  CHANGE-CAUSE
+1         <none>
+2         <none>
+
+kubectl rollout undo deployment/petitpanier -> deployment.apps/petitpanier rolled back
+Image du Deployment après undo : petitpanier:1.0
